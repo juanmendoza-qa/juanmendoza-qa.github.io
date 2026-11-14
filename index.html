@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Mendoza, QA Engineer</title>
+<meta name="description" content="QA Engineer portfolio: automated API, UI and mobile testing with Python, pytest and Selenium, backed by 15 years in operations and SAP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EDF2EF;
+    --surface: #FFFFFF;
+    --ink: #12302F;
+    --muted: #4F605D;
+    --line: #C7D4CE;
+    --pass: #1E8A5A;
+    --fail: #C4372C;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--pass); outline-offset: 3px; border-radius: 2px; }
+  .wrap { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+
+  /* Top bar */
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding-block: 1.25rem;
+  }
+  .top-name { font-family: var(--display); font-weight: 700; font-size: 1.125rem; text-decoration: none; }
+  .top-nav { display: flex; align-items: center; gap: 1.5rem; }
+  .top-nav a { font-size: 0.9375rem; text-decoration: none; }
+  .top-nav a:hover { text-decoration: underline; }
+  .lang {
+    display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden;
+  }
+  .lang button {
+    font: 600 0.8125rem var(--body); color: var(--ink);
+    background: transparent; border: 0; padding: 0.35rem 0.75rem; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+  /* Hero */
+  .hero { padding-block: clamp(3rem, 9vw, 6.5rem) clamp(3rem, 7vw, 5rem); }
+  .hero h1 {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(2.5rem, 7.2vw, 5.25rem);
+    line-height: 1.02; letter-spacing: -0.025em;
+    margin: 0 0 2.25rem; max-width: 15ch;
+  }
+  .run { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.875rem; padding: 0; list-style: none; }
+  .run li {
+    width: clamp(2rem, 6.4vw, 3.25rem); aspect-ratio: 1;
+    border-radius: 6px; display: grid; place-items: center;
+    color: #fff; font: 700 clamp(1rem, 2.6vw, 1.5rem) var(--display);
+    background: var(--line);
+  }
+  .run li.p { background: var(--pass); }
+  .run li.f { background: var(--fail); }
+  .run-note { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); margin: 0 0 2.5rem; }
+  .hero-lede { font-size: clamp(1.125rem, 2vw, 1.3125rem); line-height: 1.5; max-width: 38rem; margin: 0 0 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-block; font-weight: 600; text-decoration: none;
+    padding: 0.8rem 1.4rem; border-radius: 8px; border: 1.5px solid var(--ink);
+  }
+  .btn-solid { background: var(--ink); color: var(--paper); }
+  .btn-solid:hover { background: #0A2221; }
+  .btn-line:hover { background: var(--surface); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .run li { animation: land 0.35s both cubic-bezier(.2,.9,.3,1.2); animation-delay: calc(var(--i) * 90ms + 200ms); }
+    @keyframes land { from { transform: scale(0.4); opacity: 0; } }
+  }
+
+  /* Sections */
+  .band { padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--line); }
+  .band h2 {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.015em;
+    margin: 0 0 0.75rem;
+  }
+  .band-intro { color: var(--muted); max-width: 40rem; margin: 0 0 2.5rem; }
+
+  /* Projects */
+  .project {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem 3rem;
+    padding-block: 2rem; border-top: 1px solid var(--line);
+  }
+  .project:first-of-type { border-top: 2px solid var(--ink); }
+  .project h3 { font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  .verdict { display: inline-flex; gap: 0.4rem; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+  .verdict li { font-family: var(--mono); font-size: 0.8125rem; padding: 0.2rem 0.55rem; border-radius: 4px; background: var(--surface); border: 1px solid var(--line); }
+  .verdict li.p { color: var(--pass); border-color: var(--pass); }
+  .verdict li.f { color: var(--fail); border-color: var(--fail); }
+  .project p { margin: 0 0 1rem; }
+  .stack { color: var(--muted); font-size: 0.9375rem; }
+  .project a { font-weight: 600; }
+
+  /* Method */
+  .method { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 2rem 3rem; }
+  .method h3 { font-family: var(--display); font-weight: 700; font-size: 1.1875rem; margin: 0 0 0.4rem; }
+  .method p { margin: 0; color: var(--muted); }
+
+  /* Path */
+  .path { list-style: none; margin: 0; padding: 0; }
+  .path li {
+    display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.5rem;
+    padding-block: 1.1rem; border-top: 1px solid var(--line);
+  }
+  .path li:first-child { border-top: 2px solid var(--ink); }
+  .when { font-family: var(--mono); font-size: 0.875rem; color: var(--muted); padding-top: 0.2rem; }
+  .path strong { font-weight: 600; }
+  .path span.what { display: block; color: var(--muted); }
+  .creds { margin-top: 2.5rem; max-width: 44rem; color: var(--muted); }
+  .creds strong { color: var(--ink); font-weight: 600; }
+
+  /* Contact */
+  .contact { background: var(--ink); color: var(--paper); padding-block: clamp(3.5rem, 8vw, 6rem); }
+  .contact h2 {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em;
+    margin: 0 0 1rem; max-width: 18ch;
+  }
+  .contact p { max-width: 36rem; margin: 0 0 2rem; color: #C9D8D2; }
+  .contact .btn { border-color: var(--paper); }
+  .contact .btn-solid { background: var(--paper); color: var(--ink); }
+  .contact .btn-solid:hover { background: #fff; }
+  .contact .btn-line:hover { background: rgba(255,255,255,0.1); }
+  .contact :focus-visible { outline-color: #7FD6AC; }
+  .foot { font-size: 0.875rem; color: #9DB3AC; margin-top: 3rem; }
+
+  @media (max-width: 44rem) {
+    .top-nav a { display: none; }
+    .project { grid-template-columns: 1fr; gap: 1rem; }
+    .path li { grid-template-columns: 1fr; gap: 0.15rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="top-name" href="#top">Juan Mendoza</a>
+  <nav class="top-nav" aria-label="Main">
+    <a href="#projects" data-es="Proyectos">Projects</a>
+    <a href="#method" data-es="Cómo pruebo">How I test</a>
+    <a href="#path" data-es="Trayectoria">Background</a>
+    <a href="#contact" data-es="Contacto">Contact</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <h1 data-es="Cuatro de mis nueve pruebas fallan. Así debe ser.">Four of my nine tests fail. They're supposed to.</h1>
+    <ul class="run" aria-label="Test run: 5 passed, 4 failed">
+      <li class="p" style="--i:0" aria-hidden="true">✓</li>
+      <li class="p" style="--i:1" aria-hidden="true">✓</li>
+      <li class="f" style="--i:2" aria-hidden="true">×</li>
+      <li class="p" style="--i:3" aria-hidden="true">✓</li>
+      <li class="f" style="--i:4" aria-hidden="true">×</li>
+      <li class="f" style="--i:5" aria-hidden="true">×</li>
+      <li class="p" style="--i:6" aria-hidden="true">✓</li>
+      <li class="f" style="--i:7" aria-hidden="true">×</li>
+      <li class="p" style="--i:8" aria-hidden="true">✓</li>
+    </ul>
+    <p class="run-note">create_kit_name_kit_test.py: 5 passed, 4 failed</p>
+    <p class="hero-lede" data-es="Cada prueba en rojo es un defecto real de la API, documentado para que un desarrollador pueda corregirlo. Soy QA Engineer: automatizo pruebas con Python, pytest y Selenium, después de más de 15 años en compras, logística y proyectos SAP.">Each red test is a real defect in the API, written up so a developer can fix it. I'm a QA engineer who automates tests with Python, pytest and Selenium, after more than 15 years in purchasing, logistics and SAP projects.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="#projects" data-es="Ver los proyectos">See the projects</a>
+      <a class="btn btn-line" href="https://github.com/Pepetrueno-desing" data-es="Abrir GitHub">Open GitHub</a>
+    </div>
+  </section>
+
+  <section class="band" id="projects">
+    <div class="wrap">
+      <h2 data-es="Proyectos">Projects</h2>
+      <p class="band-intro" data-es="Cuatro repositorios públicos. Cada uno incluye el código, las instrucciones para ejecutarlo y los resultados.">Four public repositories. Each one includes the code, the steps to run it and the results.</p>
+
+      <article class="project">
+        <div>
+          <h3>Urban Grocers</h3>
+          <ul class="verdict">
+            <li class="p" data-es="5 aprobadas">5 passed</li>
+            <li class="f" data-es="4 fallidas">4 failed</li>
+          </ul>
+        </div>
+        <div>
+          <p data-es="Suite de pruebas de API para el endpoint de creación de kits. Nueve pruebas sobre el campo de nombre, diseñadas con una lista de comprobación. Cuatro revelaron defectos reales, que documenté con su causa raíz.">API test suite for the kit creation endpoint. Nine tests on the name field, designed from a checklist. Four exposed real defects, which I documented with their root cause.</p>
+          <p class="stack">Python, pytest, requests</p>
+          <a href="https://github.com/Pepetrueno-desing/qa-project-Urban-Grocers-app-es" data-es="Ver el repositorio de Urban Grocers">View the Urban Grocers repository</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Urban Routes</h3>
+          <ul class="verdict">
+            <li data-es="8 pruebas de extremo a extremo">8 end-to-end tests</li>
+          </ul>
+        </div>
+        <div>
+          <p data-es="Automatización de interfaz para el flujo completo de pedir un taxi: ruta, tarifa Comfort, confirmación del teléfono por código SMS, tarjeta de crédito, mensaje al conductor, extras y confirmación del pedido. Construida con Page Object Model y esperas explícitas, sin pausas fijas.">UI automation for the full taxi ordering flow: route, Comfort tariff, phone confirmation by SMS code, credit card, message to the driver, extras and order confirmation. Built with the Page Object Model and explicit waits, with no fixed pauses.</p>
+          <p class="stack">Python, Selenium WebDriver, pytest</p>
+          <a href="https://github.com/Pepetrueno-desing/qa-project-Urban-Routes-es" data-es="Ver el repositorio de Urban Routes">View the Urban Routes repository</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Urban Scooter</h3>
+          <ul class="verdict">
+            <li>API</li>
+            <li data-es="Interfaz web">Web UI</li>
+            <li>Android</li>
+          </ul>
+        </div>
+        <div>
+          <p data-es="Proyecto final integrador. Pruebas de API diseñadas con clases de equivalencia y valores límite, pruebas de interfaz con Selenium y pruebas de la app Android en emulador, incluida la pérdida de conexión. Cada defecto quedó registrado en Jira y en GitHub Issues, enlazado a la prueba que lo reproduce.">Final integration project. API tests designed with equivalence classes and boundary values, UI tests with Selenium, and Android app tests on an emulator, including loss of connection. Every defect is logged in Jira and GitHub Issues, linked to the test that reproduces it.</p>
+          <p class="stack">Python, pytest, requests, Selenium, Android Studio, adb, Jira</p>
+          <a href="https://github.com/Pepetrueno-desing/qa-final-integrator-urban" data-es="Ver el repositorio de Urban Scooter">View the Urban Scooter repository</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>QA Infra Portfolio</h3>
+          <ul class="verdict">
+            <li>Docker</li>
+            <li>Kubernetes</li>
+            <li>CI</li>
+          </ul>
+        </div>
+        <div>
+          <p data-es="Una suite de pytest empaquetada en una imagen Docker, ejecutada como Job efímero en Kubernetes y conectada a un pipeline de GitHub Actions que corre las pruebas en cada push y publica el reporte JUnit, incluso cuando una prueba falla.">A pytest suite packaged in a Docker image, run as an ephemeral Kubernetes Job and wired to a GitHub Actions pipeline that runs the tests on every push and publishes the JUnit report, even when a test fails.</p>
+          <p class="stack">Docker, Kubernetes, GitHub Actions, pytest</p>
+          <a href="https://github.com/Pepetrueno-desing/qa-infra-portfolio" data-es="Ver el repositorio de QA Infra Portfolio">View the QA Infra Portfolio repository</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" id="method">
+    <div class="wrap">
+      <h2 data-es="Cómo pruebo">How I test</h2>
+      <p class="band-intro" data-es="Las herramientas cambian de un equipo a otro. Esto es lo que mantengo igual.">Tools change from one team to the next. This is what I keep the same.</p>
+      <div class="method">
+        <div>
+          <h3 data-es="Diseño antes de automatizar">Design before automating</h3>
+          <p data-es="Parto de clases de equivalencia y valores límite, para que cada prueba exista por una razón y no por costumbre.">I start from equivalence classes and boundary values, so every test exists for a reason and not out of habit.</p>
+        </div>
+        <div>
+          <h3 data-es="Pruebas que se pueden repetir">Tests that can be repeated</h3>
+          <p data-es="Datos únicos en cada ejecución y esperas explícitas en lugar de pausas. Una suite que falla al azar deja de ser útil.">Unique data on every run and explicit waits instead of pauses. A suite that fails at random stops being useful.</p>
+        </div>
+        <div>
+          <h3 data-es="Defectos que se pueden corregir">Defects that can be fixed</h3>
+          <p data-es="Pasos para reproducir, resultado esperado y real, severidad y evidencia. Un reporte vale por lo rápido que alguien puede actuar con él.">Steps to reproduce, expected and actual result, severity and evidence. A report is worth how fast someone can act on it.</p>
+        </div>
+        <div>
+          <h3 data-es="Criterio de negocio">Business judgment</h3>
+          <p data-es="Trabajé años del lado de quien usa el sistema: compras, inventario, producción. Sé qué fallas detienen una operación y cuáles pueden esperar.">I spent years on the side of the people who use the system: purchasing, inventory, production. I know which failures stop an operation and which can wait.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="path">
+    <div class="wrap">
+      <h2 data-es="Trayectoria">Background</h2>
+      <p class="band-intro" data-es="Llegué a QA desde las operaciones. El camino, del más reciente al más antiguo.">I came to QA from operations. The path, most recent first.</p>
+      <ol class="path" reversed>
+        <li>
+          <span class="when">2026</span>
+          <div><strong data-es="Programa QA Engineer, TripleTen">QA Engineer Program, TripleTen</strong>
+          <span class="what" data-es="Pruebas manuales y automatizadas de web, API y móvil.">Manual and automated testing of web, API and mobile.</span></div>
+        </li>
+        <li>
+          <span class="when" data-es="2026 a hoy">2026 to now</span>
+          <div><strong data-es="Coordinador de Operaciones">Operations Coordinator</strong>
+          <span class="what" data-es="Automaticé la elaboración de proformas de cobro y el control del flujo de trabajo de mis cuentas.">Automated pro forma invoicing and workflow tracking for my client accounts.</span></div>
+        </li>
+        <li>
+          <span class="when">2020 – 2025</span>
+          <div><strong data-es="Gerente de Operaciones, Adquisiciones y Logística, R&amp;M Materiales y Servicios">Operations, Acquisitions and Logistics Manager, R&amp;M Materiales y Servicios</strong>
+          <span class="what" data-es="Planificación de rutas, inventario e indicadores mensuales de proceso.">Route planning, inventory and monthly process indicators.</span></div>
+        </li>
+        <li>
+          <span class="when">2017 – 2019</span>
+          <div><strong data-es="Consultor funcional SAP PP/MM, SofOS y A&amp;C ERP Asesores">SAP PP/MM Functional Consultant, SofOS and A&amp;C ERP Asesores</strong>
+          <span class="what" data-es="Pruebas funcionales de transacciones, corrección de errores tras actualizaciones y requerimientos para desarrolladores ABAP.">Functional testing of transactions, error correction after upgrades and requirements for ABAP developers.</span></div>
+        </li>
+        <li>
+          <span class="when">2005 – 2014</span>
+          <div><strong data-es="Líder de procesos de compras, Ford Motor de Venezuela">Purchasing Process Leader, Ford Motor de Venezuela</strong>
+          <span class="what" data-es="Compras, planificación de materiales y auditorías de órdenes.">Purchasing, material planning and order audits.</span></div>
+        </li>
+      </ol>
+      <p class="creds" data-es-html="<strong>Formación.</strong> MBA y Máster en Big Data y Business Intelligence, Universidad Isabel I. Ingeniero en Ciencias Gerenciales y Administrativas, mención Logística, UNITEC. Certificados de SAP Learning y Harvard ManageMentor. Español e inglés."><strong>Education.</strong> MBA and Master in Big Data &amp; Business Intelligence, Universidad Isabel I. Management and Administrative Engineer in Logistics, UNITEC. Certificates from SAP Learning and Harvard ManageMentor. Spanish and English.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 data-es="¿Hablamos de calidad?">Want to talk about quality?</h2>
+      <p data-es="Escríbeme si tu equipo necesita a alguien que encuentre los defectos antes que tus usuarios. Estoy en Santiago de Chile y trabajo en español e inglés.">Write to me if your team needs someone who finds the defects before your users do. I'm based in Santiago, Chile, and I work in Spanish and English.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="mailto:juan@mendozagomez.cl" data-es="Enviar un correo">Send an email</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/juan-o-mendoza-gomez-44700415b/" data-es="Abrir LinkedIn">Open LinkedIn</a>
+        <a class="btn btn-line" href="https://github.com/Pepetrueno-desing" data-es="Abrir GitHub">Open GitHub</a>
+      </div>
+      <p class="foot">Juan Mendoza, 2026</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var nodes = document.querySelectorAll('[data-es], [data-es-html]');
+  nodes.forEach(function (el) {
+    if (el.hasAttribute('data-es-html')) { el.dataset.enHtml = el.innerHTML; }
+    else { el.dataset.en = el.textContent; }
+  });
+  var titles = { en: 'Juan Mendoza, QA Engineer', es: 'Juan Mendoza, QA Engineer' };
+  var runLabel = { en: 'Test run: 5 passed, 4 failed', es: 'Ejecución de pruebas: 5 aprobadas, 4 fallidas' };
+  var runNote = { en: 'create_kit_name_kit_test.py: 5 passed, 4 failed', es: 'create_kit_name_kit_test.py: 5 aprobadas, 4 fallidas' };
+
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.title = titles[lang];
+    nodes.forEach(function (el) {
+      if (el.hasAttribute('data-es-html')) {
+        el.innerHTML = lang === 'es' ? el.getAttribute('data-es-html') : el.dataset.enHtml;
+      } else {
+        el.textContent = lang === 'es' ? el.getAttribute('data-es') : el.dataset.en;
+      }
+    });
+    document.querySelector('.run').setAttribute('aria-label', runLabel[lang]);
+    document.querySelector('.run-note').textContent = runNote[lang];
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var start = saved || ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+  if (start === 'es') { setLang('es'); }
+})();
+</script>
+</body>
+</html>
