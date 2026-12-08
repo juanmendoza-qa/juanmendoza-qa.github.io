@@ -4,156 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juan Mendoza, QA Engineer</title>
-<meta name="description" content="QA Engineer portfolio: automated API, UI and mobile testing with Python, pytest and Selenium, backed by 15 years in operations and SAP.">
+<meta name="description" content="QA Engineer: automated API, UI and SQL tests running in CI, backed by 15+ years in operations and SAP.">
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --paper: #EDF2EF;
-    --surface: #FFFFFF;
-    --ink: #12302F;
-    --muted: #4F605D;
-    --line: #C7D4CE;
-    --pass: #1E8A5A;
-    --fail: #C4372C;
-    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-    --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-  a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 3px solid var(--pass); outline-offset: 3px; border-radius: 2px; }
-  .wrap { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
-
-  /* Top bar */
-  .top {
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding-block: 1.25rem;
-  }
-  .top-name { font-family: var(--display); font-weight: 700; font-size: 1.125rem; text-decoration: none; }
-  .top-nav { display: flex; align-items: center; gap: 1.5rem; }
-  .top-nav a { font-size: 0.9375rem; text-decoration: none; }
-  .top-nav a:hover { text-decoration: underline; }
-  .lang {
-    display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden;
-  }
-  .lang button {
-    font: 600 0.8125rem var(--body); color: var(--ink);
-    background: transparent; border: 0; padding: 0.35rem 0.75rem; cursor: pointer;
-  }
-  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-
-  /* Hero */
-  .hero { padding-block: clamp(3rem, 9vw, 6.5rem) clamp(3rem, 7vw, 5rem); }
-  .hero h1 {
-    font-family: var(--display); font-weight: 700;
-    font-size: clamp(2.5rem, 7.2vw, 5.25rem);
-    line-height: 1.02; letter-spacing: -0.025em;
-    margin: 0 0 2.25rem; max-width: 15ch;
-  }
-  .run { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.875rem; padding: 0; list-style: none; }
-  .run li {
-    width: clamp(2rem, 6.4vw, 3.25rem); aspect-ratio: 1;
-    border-radius: 6px; display: grid; place-items: center;
-    color: #fff; font: 700 clamp(1rem, 2.6vw, 1.5rem) var(--display);
-    background: var(--line);
-  }
-  .run li.p { background: var(--pass); }
-  .run li.f { background: var(--fail); }
-  .run-note { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); margin: 0 0 2.5rem; }
-  .hero-lede { font-size: clamp(1.125rem, 2vw, 1.3125rem); line-height: 1.5; max-width: 38rem; margin: 0 0 2rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .btn {
-    display: inline-block; font-weight: 600; text-decoration: none;
-    padding: 0.8rem 1.4rem; border-radius: 8px; border: 1.5px solid var(--ink);
-  }
-  .btn-solid { background: var(--ink); color: var(--paper); }
-  .btn-solid:hover { background: #0A2221; }
-  .btn-line:hover { background: var(--surface); }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .run li { animation: land 0.35s both cubic-bezier(.2,.9,.3,1.2); animation-delay: calc(var(--i) * 90ms + 200ms); }
-    @keyframes land { from { transform: scale(0.4); opacity: 0; } }
-  }
-
-  /* Sections */
-  .band { padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--line); }
-  .band h2 {
-    font-family: var(--display); font-weight: 700;
-    font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.015em;
-    margin: 0 0 0.75rem;
-  }
-  .band-intro { color: var(--muted); max-width: 40rem; margin: 0 0 2.5rem; }
-
-  /* Projects */
-  .project {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem 3rem;
-    padding-block: 2rem; border-top: 1px solid var(--line);
-  }
-  .project:first-of-type { border-top: 2px solid var(--ink); }
-  .project h3 { font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.2; margin: 0 0 0.5rem; }
-  .verdict { display: inline-flex; gap: 0.4rem; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
-  .verdict li { font-family: var(--mono); font-size: 0.8125rem; padding: 0.2rem 0.55rem; border-radius: 4px; background: var(--surface); border: 1px solid var(--line); }
-  .verdict li.p { color: var(--pass); border-color: var(--pass); }
-  .verdict li.f { color: var(--fail); border-color: var(--fail); }
-  .project p { margin: 0 0 1rem; }
-  .stack { color: var(--muted); font-size: 0.9375rem; }
-  .project a { font-weight: 600; }
-
-  /* Method */
-  .method { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 2rem 3rem; }
-  .method h3 { font-family: var(--display); font-weight: 700; font-size: 1.1875rem; margin: 0 0 0.4rem; }
-  .method p { margin: 0; color: var(--muted); }
-
-  /* Path */
-  .path { list-style: none; margin: 0; padding: 0; }
-  .path li {
-    display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.5rem;
-    padding-block: 1.1rem; border-top: 1px solid var(--line);
-  }
-  .path li:first-child { border-top: 2px solid var(--ink); }
-  .when { font-family: var(--mono); font-size: 0.875rem; color: var(--muted); padding-top: 0.2rem; }
-  .path strong { font-weight: 600; }
-  .path span.what { display: block; color: var(--muted); }
-  .creds { margin-top: 2.5rem; max-width: 44rem; color: var(--muted); }
-  .creds strong { color: var(--ink); font-weight: 600; }
-
-  /* Contact */
-  .contact { background: var(--ink); color: var(--paper); padding-block: clamp(3.5rem, 8vw, 6rem); }
-  .contact h2 {
-    font-family: var(--display); font-weight: 700;
-    font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em;
-    margin: 0 0 1rem; max-width: 18ch;
-  }
-  .contact p { max-width: 36rem; margin: 0 0 2rem; color: #C9D8D2; }
-  .contact .btn { border-color: var(--paper); }
-  .contact .btn-solid { background: var(--paper); color: var(--ink); }
-  .contact .btn-solid:hover { background: #fff; }
-  .contact .btn-line:hover { background: rgba(255,255,255,0.1); }
-  .contact :focus-visible { outline-color: #7FD6AC; }
-  .foot { font-size: 0.875rem; color: #9DB3AC; margin-top: 3rem; }
-
-  @media (max-width: 44rem) {
-    .top-nav a { display: none; }
-    .project { grid-template-columns: 1fr; gap: 1rem; }
-    .path li { grid-template-columns: 1fr; gap: 0.15rem; }
-  }
+:root{--bg:#f4f7f8;--surface:rgba(255,255,255,.76);--ink:#0f2530;--muted:#4c626c;--line:rgba(15,37,48,.13);--pass:#127a4d;--fail:#b8322a;--accent:#0b7285;--a1:rgba(45,196,160,.30);--a2:rgba(72,140,235,.24);--a3:rgba(160,120,235,.18)}
+:root[data-theme=dark]{--bg:#08121a;--surface:rgba(17,33,45,.72);--ink:#e6f1f2;--muted:#9bb2bb;--line:rgba(180,220,225,.14);--pass:#4ade9b;--fail:#ff7b72;--accent:#5fd0df;--a1:rgba(34,190,150,.22);--a2:rgba(52,110,220,.24);--a3:rgba(130,80,210,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 65%)}
+.sky i:nth-child(1){--c:var(--a1);top:-30vmax;left:-20vmax}.sky i:nth-child(2){--c:var(--a2);top:-15vmax;right:-30vmax}.sky i:nth-child(3){--c:var(--a3);bottom:-40vmax;left:15vmax}
+.sky::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent 85%)}
+a{color:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+h1,h2,h3,.top-name,.metric strong{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.25rem}
+.top-name{text-decoration:none;font-size:1.15rem}.top-nav{display:flex;align-items:center;gap:1.25rem}.top-nav a{text-decoration:none;font-size:.95rem}.top-nav a:hover{color:var(--accent)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button,.theme{font:600 .8rem "Instrument Sans",sans-serif;color:var(--ink);background:transparent;border:0;padding:.4rem .75rem;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.theme{border:1px solid var(--line);border-radius:99px;font-size:1rem;line-height:1}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3rem;align-items:center;padding-block:clamp(2.5rem,7vw,5rem)}
+.who{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.photo{width:128px;height:128px;flex:none;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--pass),var(--accent));display:grid;place-items:center;overflow:hidden;color:#fff;font-weight:700;position:relative}
+.photo img{position:absolute;inset:3px;width:122px;height:122px;border-radius:50%;object-fit:cover}
+.who p{margin:0;line-height:1.35}.who small{color:var(--muted);display:block}
+h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 1.25rem}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--pass),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:1.18rem;color:var(--muted);max-width:36rem;margin:0 0 2rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;font-weight:600;text-decoration:none;padding:.75rem 1.3rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn-solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.term{background:#0b1a24;color:#d7e8ea;border-radius:16px;border:1px solid rgba(180,220,225,.18);box-shadow:0 24px 60px -24px rgba(0,20,30,.55);font:.86rem/1.5 "JetBrains Mono",monospace;overflow:hidden}
+.term header{display:flex;justify-content:space-between;padding:.7rem 1rem;border-bottom:1px solid rgba(180,220,225,.14);color:#8fa9b2}
+.term ol{list-style:none;margin:0;padding:.75rem 1rem 1rem}.term li{display:flex;gap:.75rem;padding:.45rem 0}.term b{color:#4ade9b}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;padding-bottom:2rem}
+.metric,.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(10px)}
+.metric{padding:1.1rem 1.25rem}.metric strong{font-size:2.3rem;color:var(--accent);display:block;line-height:1.1}.metric span{color:var(--muted);font-size:.92rem}
+.band{padding-block:clamp(3rem,6vw,4.5rem);border-top:1px solid var(--line)}
+.band h2{font-size:clamp(1.8rem,3.5vw,2.4rem);margin:0 0 .5rem;line-height:1.15}.band-intro{color:var(--muted);margin:0 0 2rem;max-width:42rem}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.25rem}
+.card{grid-column:span 2;padding:1.5rem;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,opacity .6s}
+.card.wide,.card:nth-child(n+6){grid-column:span 3}.card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.card h3{margin:.1rem 0 .75rem;font-size:1.35rem}.kicker{margin:0;color:var(--accent);font:500 .78rem "JetBrains Mono",monospace}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem;padding:0}
+.chips li{font:.76rem "JetBrains Mono",monospace;padding:.2rem .55rem;border:1px solid var(--line);border-radius:6px}.chips .p{color:var(--pass);border-color:var(--pass)}.chips .f{color:var(--fail);border-color:var(--fail)}
+.card p{margin:0 0 1rem}.stack{color:var(--muted);font-size:.88rem;margin-top:auto!important}.repo{font-weight:600;text-decoration:none;color:var(--accent)}
+.run{display:flex;gap:4px;margin-bottom:1rem}.run i{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font-style:normal;color:#fff;font-size:.8rem;background:#127a4d}.run i.f{background:#b8322a}
+.method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 3rem}.method h3{margin:0 0 .4rem;font-size:1.15rem}.method p{margin:0;color:var(--muted)}
+.path{list-style:none;margin:0;padding:0}.path li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1.5rem;padding-block:1rem;border-top:1px solid var(--line)}
+.when{font:.85rem "JetBrains Mono",monospace;color:var(--muted)}.what{display:block;color:var(--muted)}.creds{color:var(--muted);max-width:46rem;margin-top:2rem}.creds strong{color:var(--ink)}
+.contact h2{max-width:20ch}.foot{color:var(--muted);font-size:.85rem;margin-top:3rem}
+@media(max-width:54rem){.hero{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.card.wide,.card:nth-child(n+6){grid-column:span 6}.method{grid-template-columns:1fr}.top-nav a{display:none}.path li{grid-template-columns:1fr;gap:.2rem}}
+@media(prefers-reduced-motion:no-preference){
+.sky i{animation:drift 28s ease-in-out infinite alternate}.sky i:nth-child(2){animation-duration:36s}.sky i:nth-child(3){animation-duration:44s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.12)}}
+.term li{animation:step .45s both;animation-delay:calc(var(--i)*.55s + .4s)}@keyframes step{from{opacity:0;transform:translateX(-8px)}}
+.js .reveal{opacity:0}.js .reveal.in{opacity:1}.metric{transition:opacity .6s}}
 </style>
 </head>
 <body>
-
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="wrap top">
   <a class="top-name" href="#top">Juan Mendoza</a>
   <nav class="top-nav" aria-label="Main">
@@ -161,104 +73,93 @@
     <a href="#method" data-es="Cómo pruebo">How I test</a>
     <a href="#path" data-es="Trayectoria">Background</a>
     <a href="#contact" data-es="Contacto">Contact</a>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="es" aria-pressed="false">ES</button>
-    </div>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div>
+    <button type="button" class="theme" aria-label="Light / dark">◐</button>
   </nav>
 </header>
-
 <main id="top">
-  <section class="wrap hero">
-    <h1 data-es="Cuatro de mis nueve pruebas fallan. Así debe ser.">Four of my nine tests fail. They're supposed to.</h1>
-    <ul class="run" aria-label="Test run: 5 passed, 4 failed">
-      <li class="p" style="--i:0" aria-hidden="true">✓</li>
-      <li class="p" style="--i:1" aria-hidden="true">✓</li>
-      <li class="f" style="--i:2" aria-hidden="true">×</li>
-      <li class="p" style="--i:3" aria-hidden="true">✓</li>
-      <li class="f" style="--i:4" aria-hidden="true">×</li>
-      <li class="f" style="--i:5" aria-hidden="true">×</li>
-      <li class="p" style="--i:6" aria-hidden="true">✓</li>
-      <li class="f" style="--i:7" aria-hidden="true">×</li>
-      <li class="p" style="--i:8" aria-hidden="true">✓</li>
-    </ul>
-    <p class="run-note">create_kit_name_kit_test.py: 5 passed, 4 failed</p>
-    <p class="hero-lede" data-es="Cada prueba en rojo es un defecto real de la API, documentado para que un desarrollador pueda corregirlo. Soy QA Engineer: automatizo pruebas con Python, pytest y Selenium, después de más de 15 años en compras, logística y proyectos SAP.">Each red test is a real defect in the API, written up so a developer can fix it. I'm a QA engineer who automates tests with Python, pytest and Selenium, after more than 15 years in purchasing, logistics and SAP projects.</p>
+<section class="wrap hero">
+  <div>
+    <div class="who">
+      <div class="photo">JM<img src="foto.jpg" alt="Juan Mendoza" onerror="this.remove()"></div>
+      <p><strong>Juan Mendoza</strong><small data-es="QA Engineer · Santiago, Chile">QA Engineer · Santiago, Chile</small></p>
+    </div>
+    <h1 data-es-html="Automatizo pruebas y las hago correr en <em>CI</em>.">I automate tests and make them run in <em>CI</em>.</h1>
+    <p class="lede" data-es="Pruebas de API, interfaz y SQL con Python, pytest y Playwright, con más de 15 años en compras, logística y SAP.">API, UI and SQL testing with Python, pytest and Playwright, backed by 15+ years in purchasing, logistics and SAP.</p>
     <div class="actions">
       <a class="btn btn-solid" href="#projects" data-es="Ver los proyectos">See the projects</a>
-      <a class="btn btn-line" href="https://github.com/Pepetrueno-desing" data-es="Abrir GitHub">Open GitHub</a>
+      <a class="btn cv" href="cv/Juan_Mendoza_CV_QA_EN.pdf" download data-es="Descargar CV">Download CV</a>
+      <a class="btn" href="https://github.com/juanmendoza-qa">GitHub</a>
     </div>
-  </section>
-
-  <section class="band" id="projects">
-    <div class="wrap">
-      <h2 data-es="Proyectos">Projects</h2>
-      <p class="band-intro" data-es="Cuatro repositorios públicos. Cada uno incluye el código, las instrucciones para ejecutarlo y los resultados.">Four public repositories. Each one includes the code, the steps to run it and the results.</p>
-
-      <article class="project">
-        <div>
-          <h3>Urban Grocers</h3>
-          <ul class="verdict">
-            <li class="p" data-es="5 aprobadas">5 passed</li>
-            <li class="f" data-es="4 fallidas">4 failed</li>
-          </ul>
-        </div>
-        <div>
-          <p data-es="Suite de pruebas de API para el endpoint de creación de kits. Nueve pruebas sobre el campo de nombre, diseñadas con una lista de comprobación. Cuatro revelaron defectos reales, que documenté con su causa raíz.">API test suite for the kit creation endpoint. Nine tests on the name field, designed from a checklist. Four exposed real defects, which I documented with their root cause.</p>
-          <p class="stack">Python, pytest, requests</p>
-          <a href="https://github.com/Pepetrueno-desing/qa-project-Urban-Grocers-app-es" data-es="Ver el repositorio de Urban Grocers">View the Urban Grocers repository</a>
-        </div>
-      </article>
-
-      <article class="project">
-        <div>
-          <h3>Urban Routes</h3>
-          <ul class="verdict">
-            <li data-es="8 pruebas de extremo a extremo">8 end-to-end tests</li>
-          </ul>
-        </div>
-        <div>
-          <p data-es="Automatización de interfaz para el flujo completo de pedir un taxi: ruta, tarifa Comfort, confirmación del teléfono por código SMS, tarjeta de crédito, mensaje al conductor, extras y confirmación del pedido. Construida con Page Object Model y esperas explícitas, sin pausas fijas.">UI automation for the full taxi ordering flow: route, Comfort tariff, phone confirmation by SMS code, credit card, message to the driver, extras and order confirmation. Built with the Page Object Model and explicit waits, with no fixed pauses.</p>
-          <p class="stack">Python, Selenium WebDriver, pytest</p>
-          <a href="https://github.com/Pepetrueno-desing/qa-project-Urban-Routes-es" data-es="Ver el repositorio de Urban Routes">View the Urban Routes repository</a>
-        </div>
-      </article>
-
-      <article class="project">
-        <div>
-          <h3>Urban Scooter</h3>
-          <ul class="verdict">
-            <li>API</li>
-            <li data-es="Interfaz web">Web UI</li>
-            <li>Android</li>
-          </ul>
-        </div>
-        <div>
-          <p data-es="Proyecto final integrador. Pruebas de API diseñadas con clases de equivalencia y valores límite, pruebas de interfaz con Selenium y pruebas de la app Android en emulador, incluida la pérdida de conexión. Cada defecto quedó registrado en Jira y en GitHub Issues, enlazado a la prueba que lo reproduce.">Final integration project. API tests designed with equivalence classes and boundary values, UI tests with Selenium, and Android app tests on an emulator, including loss of connection. Every defect is logged in Jira and GitHub Issues, linked to the test that reproduces it.</p>
-          <p class="stack">Python, pytest, requests, Selenium, Android Studio, adb, Jira</p>
-          <a href="https://github.com/Pepetrueno-desing/qa-final-integrator-urban" data-es="Ver el repositorio de Urban Scooter">View the Urban Scooter repository</a>
-        </div>
-      </article>
-
-      <article class="project">
-        <div>
-          <h3>QA Infra Portfolio</h3>
-          <ul class="verdict">
-            <li>Docker</li>
-            <li>Kubernetes</li>
-            <li>CI</li>
-          </ul>
-        </div>
-        <div>
-          <p data-es="Una suite de pytest empaquetada en una imagen Docker, ejecutada como Job efímero en Kubernetes y conectada a un pipeline de GitHub Actions que corre las pruebas en cada push y publica el reporte JUnit, incluso cuando una prueba falla.">A pytest suite packaged in a Docker image, run as an ephemeral Kubernetes Job and wired to a GitHub Actions pipeline that runs the tests on every push and publishes the JUnit report, even when a test fails.</p>
-          <p class="stack">Docker, Kubernetes, GitHub Actions, pytest</p>
-          <a href="https://github.com/Pepetrueno-desing/qa-infra-portfolio" data-es="Ver el repositorio de QA Infra Portfolio">View the QA Infra Portfolio repository</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="band" id="method">
+  </div>
+  <div class="term">
+    <header><span>erp-compras-qa</span><span>pipeline</span></header>
+    <ol><li style="--i:0"><b aria-hidden="true">✓</b><span data-es="Levantar el ERP en Docker">Start ERP in Docker</span></li><li style="--i:1"><b aria-hidden="true">✓</b><span data-es="Cargar datos de prueba">Seed test data</span></li><li style="--i:2"><b aria-hidden="true">✓</b><span data-es="Pruebas de API + cuadre SQL">API tests + SQL reconciliation</span></li><li style="--i:3"><b aria-hidden="true">✓</b><span data-es="Pruebas de interfaz con Playwright">UI tests with Playwright</span></li><li style="--i:4"><b aria-hidden="true">✓</b><span data-es="Publicar reportes y trazas">Publish reports and traces</span></li></ol>
+  </div>
+</section>
+<section class="wrap metrics"><div class="metric reveal"><strong>31</strong><span data-es="pruebas de API en el ERP">API tests on the ERP</span></div><div class="metric reveal"><strong>4</strong><span data-es="flujos de interfaz en el ERP">end-to-end UI flows on the ERP</span></div><div class="metric reveal"><strong>14</strong><span data-es="hallazgos registrados en ParaBank">findings logged on ParaBank</span></div><div class="metric reveal"><strong data-es="~5,5">~5.5</strong><span data-es="minutos dura el pipeline del ERP">minute ERP pipeline</span></div></section>
+<section class="band" id="projects"><div class="wrap">
+  <h2 data-es="Proyectos">Projects</h2>
+  <p class="band-intro" data-es="Repositorios públicos con el código y los pasos para ejecutarlo.">Public repositories with the code and the steps to run it.</p>
+  <div class="grid"><article class="card reveal wide">
+  <p class="kicker" data-es="Proyecto destacado">Featured project</p>
+  <h3>ERP Purchasing QA</h3>
+  <ul class="chips"><li class="p" data-es="31 pruebas de API">31 API tests</li><li class="p" data-es="4 flujos de interfaz">4 UI flows</li><li class="" data-es="Cuadre SQL">SQL reconciliation</li></ul>
+  <p data-es="Pruebas de API, interfaz y SQL para un flujo de compras en ERPNext: pedido, recepción, factura y stock. El pipeline levanta un ERP desechable en Docker y publica reportes JUnit y trazas de Playwright.">API, UI and SQL tests for an ERPNext purchasing flow: order, receipt, invoice and stock. The pipeline starts a disposable ERP in Docker and publishes JUnit reports and Playwright traces.</p>
+  
+  <p class="stack">Python, pytest, Playwright, JSON Schema, MariaDB, Docker, GitHub Actions</p>
+  <a class="repo" href="https://github.com/juanmendoza-qa/erp-compras-qa"><span data-es="Ver repositorio">View repository</span> <span aria-hidden="true">→</span></a>
+</article><article class="card reveal wide">
+  <p class="kicker" data-es="Banca y seguridad">Banking and security</p>
+  <h3>ParaBank API QA</h3>
+  <ul class="chips"><li class="p" data-es="22 aprobadas">22 passed</li><li class="f" data-es="18 xfail">18 xfail</li><li class="" data-es="OWASP API Top 10">OWASP API Top 10</li></ul>
+  <p data-es="Transferencias y consistencia de saldos, más una primera revisión de seguridad que registró fallas críticas de autorización. Los casos también en Postman/Newman, pruebas de interfaz con Playwright y una carga corta con k6.">Transfers and balance consistency, plus a first security review that logged critical authorization flaws. Same cases in Postman/Newman, Playwright UI tests and a short k6 load test.</p>
+  
+  <p class="stack">Python, pytest, Postman, Newman, Playwright, k6, Docker, GitHub Actions</p>
+  <a class="repo" href="https://github.com/juanmendoza-qa/parabank-api-qa"><span data-es="Ver repositorio">View repository</span> <span aria-hidden="true">→</span></a>
+</article><article class="card reveal">
+  <p class="kicker" data-es="Infraestructura">Infrastructure</p>
+  <h3>QA Infra</h3>
+  <ul class="chips"><li class="" data-es="Docker">Docker</li><li class="" data-es="Kubernetes">Kubernetes</li><li class="" data-es="CI">CI</li></ul>
+  <p data-es="Una suite de pytest empaquetada en Docker, ejecutada como Job efímero en Kubernetes y conectada a GitHub Actions en cada push.">A pytest suite packaged in Docker, run as an ephemeral Kubernetes Job and wired to GitHub Actions on every push.</p>
+  
+  <p class="stack">Docker, Kubernetes, GitHub Actions, pytest</p>
+  <a class="repo" href="https://github.com/juanmendoza-qa/qa-infra-portfolio"><span data-es="Ver repositorio">View repository</span> <span aria-hidden="true">→</span></a>
+</article><article class="card reveal">
+  <p class="kicker" data-es="API">API</p>
+  <h3>Urban Grocers</h3>
+  <ul class="chips"><li class="p" data-es="5 aprobadas">5 passed</li><li class="f" data-es="4 fallidas">4 failed</li></ul>
+  <p data-es="Nueve pruebas sobre el nombre del kit. Cada roja es un defecto real, documentado con su causa raíz.">Nine tests on the kit name field. Each red one is a real defect, documented with its root cause.</p>
+  <div class="run" aria-hidden="true"><i class="p">✓</i><i class="p">✓</i><i class="f">×</i><i class="p">✓</i><i class="f">×</i><i class="f">×</i><i class="p">✓</i><i class="f">×</i><i class="p">✓</i></div>
+  <p class="stack">Python, pytest, requests</p>
+  <a class="repo" href="https://github.com/juanmendoza-qa/qa-project-Urban-Grocers-app-es"><span data-es="Ver repositorio">View repository</span> <span aria-hidden="true">→</span></a>
+</article><article class="card reveal">
+  <p class="kicker" data-es="Proyecto integrador">Capstone</p>
+  <h3>Urban Scooter</h3>
+  <ul class="chips"><li class="" data-es="API">API</li><li class="" data-es="Interfaz web">Web UI</li><li class="" data-es="Android">Android</li></ul>
+  <p data-es="Pruebas de API, web y Android, incluida la pérdida de conexión. Defectos registrados en Jira y GitHub Issues.">API, web and Android testing, including loss of connection. Defects logged in Jira and GitHub Issues.</p>
+  
+  <p class="stack">Python, pytest, Selenium, adb, Jira</p>
+  <a class="repo" href="https://github.com/juanmendoza-qa/qa-final-integrator-urban"><span data-es="Ver repositorio">View repository</span> <span aria-hidden="true">→</span></a>
+</article><article class="card reveal">
+  <p class="kicker" data-es="Interfaz web">Web UI</p>
+  <h3>Urban Routes</h3>
+  <ul class="chips"><li class="p" data-es="8 de extremo a extremo">8 end-to-end</li></ul>
+  <p data-es="El flujo completo de pedir un taxi, con Page Object Model y esperas explícitas.">The full taxi ordering flow with Page Object Model and explicit waits.</p>
+  
+  <p class="stack">Python, Selenium WebDriver, pytest</p>
+  <a class="repo" href="https://github.com/juanmendoza-qa/qa-project-Urban-Routes-es"><span data-es="Ver repositorio">View repository</span> <span aria-hidden="true">→</span></a>
+</article><article class="card reveal">
+  <p class="kicker" data-es="API">API</p>
+  <h3>API Stand Tests</h3>
+  <ul class="chips"><li class="p" data-es="9 aprobadas">9 passed</li><li class="f" data-es="1 fallida">1 failed</li></ul>
+  <p data-es="Validación del campo nombre al crear usuarios, con el defecto documentado y CI en GitHub Actions.">Validation of the first name field on user creation, with the defect documented and CI on GitHub Actions.</p>
+  
+  <p class="stack">Python, pytest, requests, GitHub Actions</p>
+  <a class="repo" href="https://github.com/juanmendoza-qa/api_stand_tests"><span data-es="Ver repositorio">View repository</span> <span aria-hidden="true">→</span></a>
+</article></div>
+</div></section>
+<section class="band" id="method">
     <div class="wrap">
       <h2 data-es="Cómo pruebo">How I test</h2>
       <p class="band-intro" data-es="Las herramientas cambian de un equipo a otro. Esto es lo que mantengo igual.">Tools change from one team to the next. This is what I keep the same.</p>
@@ -282,8 +183,7 @@
       </div>
     </div>
   </section>
-
-  <section class="band" id="path">
+<section class="band" id="path">
     <div class="wrap">
       <h2 data-es="Trayectoria">Background</h2>
       <p class="band-intro" data-es="Llegué a QA desde las operaciones. El camino, del más reciente al más antiguo.">I came to QA from operations. The path, most recent first.</p>
@@ -295,7 +195,7 @@
         </li>
         <li>
           <span class="when" data-es="2026 a hoy">2026 to now</span>
-          <div><strong data-es="Coordinador de Operaciones">Operations Coordinator</strong>
+          <div><strong data-es="Coordinador de Operaciones, Saep">Operations Coordinator, Saep</strong>
           <span class="what" data-es="Automaticé la elaboración de proformas de cobro y el control del flujo de trabajo de mis cuentas.">Automated pro forma invoicing and workflow tracking for my client accounts.</span></div>
         </li>
         <li>
@@ -317,58 +217,32 @@
       <p class="creds" data-es-html="<strong>Formación.</strong> MBA y Máster en Big Data y Business Intelligence, Universidad Isabel I. Ingeniero en Ciencias Gerenciales y Administrativas, mención Logística, UNITEC. Certificados de SAP Learning y Harvard ManageMentor. Español e inglés."><strong>Education.</strong> MBA and Master in Big Data &amp; Business Intelligence, Universidad Isabel I. Management and Administrative Engineer in Logistics, UNITEC. Certificates from SAP Learning and Harvard ManageMentor. Spanish and English.</p>
     </div>
   </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <h2 data-es="¿Hablamos de calidad?">Want to talk about quality?</h2>
-      <p data-es="Escríbeme si tu equipo necesita a alguien que encuentre los defectos antes que tus usuarios. Estoy en Santiago de Chile y trabajo en español e inglés.">Write to me if your team needs someone who finds the defects before your users do. I'm based in Santiago, Chile, and I work in Spanish and English.</p>
-      <div class="actions">
-        <a class="btn btn-solid" href="mailto:juan@mendozagomez.cl" data-es="Enviar un correo">Send an email</a>
-        <a class="btn btn-line" href="https://www.linkedin.com/in/juan-o-mendoza-gomez-44700415b/" data-es="Abrir LinkedIn">Open LinkedIn</a>
-        <a class="btn btn-line" href="https://github.com/Pepetrueno-desing" data-es="Abrir GitHub">Open GitHub</a>
-      </div>
-      <p class="foot">Juan Mendoza, 2026</p>
-    </div>
-  </section>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2 data-es="¿Hablamos de calidad?">Want to talk about quality?</h2>
+  <p class="band-intro" data-es="Escríbeme si tu equipo necesita a alguien que encuentre los defectos antes que tus usuarios. Trabajo en español e inglés.">Write to me if your team needs someone who finds defects before your users do. I work in Spanish and English.</p>
+  <div class="actions">
+    <a class="btn btn-solid" href="mailto:juan@mendozagomez.cl" data-es="Enviar un correo">Send an email</a>
+    <a class="btn" href="https://www.linkedin.com/in/juan-o-mendoza-gomez-44700415b/">LinkedIn</a>
+    <a class="btn" href="https://github.com/juanmendoza-qa">GitHub</a>
+  </div>
+  <p class="foot">Juan Mendoza, 2026</p>
+</div></section>
 </main>
-
 <script>
-(function () {
-  var nodes = document.querySelectorAll('[data-es], [data-es-html]');
-  nodes.forEach(function (el) {
-    if (el.hasAttribute('data-es-html')) { el.dataset.enHtml = el.innerHTML; }
-    else { el.dataset.en = el.textContent; }
-  });
-  var titles = { en: 'Juan Mendoza, QA Engineer', es: 'Juan Mendoza, QA Engineer' };
-  var runLabel = { en: 'Test run: 5 passed, 4 failed', es: 'Ejecución de pruebas: 5 aprobadas, 4 fallidas' };
-  var runNote = { en: 'create_kit_name_kit_test.py: 5 passed, 4 failed', es: 'create_kit_name_kit_test.py: 5 aprobadas, 4 fallidas' };
-
-  function setLang(lang) {
-    document.documentElement.lang = lang;
-    document.title = titles[lang];
-    nodes.forEach(function (el) {
-      if (el.hasAttribute('data-es-html')) {
-        el.innerHTML = lang === 'es' ? el.getAttribute('data-es-html') : el.dataset.enHtml;
-      } else {
-        el.textContent = lang === 'es' ? el.getAttribute('data-es') : el.dataset.en;
-      }
-    });
-    document.querySelector('.run').setAttribute('aria-label', runLabel[lang]);
-    document.querySelector('.run-note').textContent = runNote[lang];
-    document.querySelectorAll('.lang button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
-    });
-    try { localStorage.setItem('lang', lang); } catch (e) {}
-  }
-
-  document.querySelectorAll('.lang button').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.dataset.lang); });
-  });
-
-  var saved = null;
-  try { saved = localStorage.getItem('lang'); } catch (e) {}
-  var start = saved || ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
-  if (start === 'es') { setLang('es'); }
+(function(){
+var root=document.documentElement,nodes=document.querySelectorAll('[data-es],[data-es-html]');
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+nodes.forEach(function(el){if(el.hasAttribute('data-es-html'))el.dataset.enHtml=el.innerHTML;else el.dataset.en=el.textContent});
+function lang(l){root.lang=l;
+ nodes.forEach(function(el){if(el.hasAttribute('data-es-html'))el.innerHTML=l==='es'?el.getAttribute('data-es-html'):el.dataset.enHtml;else el.textContent=l==='es'?el.getAttribute('data-es'):el.dataset.en});
+ document.querySelectorAll('.cv').forEach(function(a){a.href='cv/Juan_Mendoza_CV_QA_'+l.toUpperCase()+'.pdf'});
+ document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))})}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){lang(b.dataset.lang);set('lang',b.dataset.lang)})});
+lang(get('lang')||((navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en'));
+document.querySelector('.theme').addEventListener('click',function(){var t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;set('theme',t)});
+var r=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.1});root.classList.add('js');r.forEach(function(e){o.observe(e)})}
 })();
 </script>
 </body>
