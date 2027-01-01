@@ -97,7 +97,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--pass),var(--accen
     <ol><li style="--i:0"><b aria-hidden="true">✓</b><span data-es="Levantar el ERP en Docker">Start ERP in Docker</span></li><li style="--i:1"><b aria-hidden="true">✓</b><span data-es="Cargar datos de prueba">Seed test data</span></li><li style="--i:2"><b aria-hidden="true">✓</b><span data-es="Pruebas de API + cuadre SQL">API tests + SQL reconciliation</span></li><li style="--i:3"><b aria-hidden="true">✓</b><span data-es="Pruebas de interfaz con Playwright">UI tests with Playwright</span></li><li style="--i:4"><b aria-hidden="true">✓</b><span data-es="Publicar reportes y trazas">Publish reports and traces</span></li></ol>
   </div>
 </section>
-<section class="wrap metrics"><div class="metric reveal"><strong>31</strong><span data-es="pruebas de API en el ERP">API tests on the ERP</span></div><div class="metric reveal"><strong>4</strong><span data-es="flujos de interfaz en el ERP">end-to-end UI flows on the ERP</span></div><div class="metric reveal"><strong>14</strong><span data-es="hallazgos registrados en ParaBank">findings logged on ParaBank</span></div><div class="metric reveal"><strong data-es="~5,5">~5.5</strong><span data-es="minutos dura el pipeline del ERP">minute ERP pipeline</span></div></section>
+<section class="wrap metrics"><div class="metric reveal"><strong>31</strong><span data-es="pruebas de API en el ERP">API tests on the ERP</span></div><div class="metric reveal"><strong>4</strong><span data-es="flujos de interfaz en el ERP">end-to-end UI flows on the ERP</span></div><div class="metric reveal"><strong>17</strong><span data-es="hallazgos registrados en ParaBank">findings logged on ParaBank</span></div><div class="metric reveal"><strong data-es="~5,5">~5.5</strong><span data-es="minutos dura el pipeline del ERP">minute ERP pipeline</span></div></section>
 <section class="band" id="projects"><div class="wrap">
   <h2 data-es="Proyectos">Projects</h2>
   <p class="band-intro" data-es="Repositorios públicos con el código y los pasos para ejecutarlo.">Public repositories with the code and the steps to run it.</p>
@@ -107,23 +107,23 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--pass),var(--accen
   <ul class="chips"><li class="p" data-es="31 pruebas de API">31 API tests</li><li class="p" data-es="4 flujos de interfaz">4 UI flows</li><li class="" data-es="Cuadre SQL">SQL reconciliation</li></ul>
   <p data-es="Pruebas de API, interfaz y SQL para un flujo de compras en ERPNext: pedido, recepción, factura y stock. El pipeline levanta un ERP desechable en Docker y publica reportes JUnit y trazas de Playwright.">API, UI and SQL tests for an ERPNext purchasing flow: order, receipt, invoice and stock. The pipeline starts a disposable ERP in Docker and publishes JUnit reports and Playwright traces.</p>
   
-  <p class="stack">Python, pytest, Playwright, JSON Schema, MariaDB, Docker, GitHub Actions</p>
+  <p class="stack">Python, pytest, Playwright, JSON Schema, MariaDB, Docker, GitHub Actions, SonarQube Cloud</p>
   <a class="repo" href="https://github.com/juanmendoza-qa/erp-compras-qa"><span data-es="Ver repositorio">View repository</span> <span aria-hidden="true">→</span></a>
 </article><article class="card reveal wide">
   <p class="kicker" data-es="Banca y seguridad">Banking and security</p>
   <h3>ParaBank API QA</h3>
-  <ul class="chips"><li class="p" data-es="22 aprobadas">22 passed</li><li class="f" data-es="18 xfail">18 xfail</li><li class="" data-es="OWASP API Top 10">OWASP API Top 10</li></ul>
-  <p data-es="Transferencias y consistencia de saldos, más una primera revisión de seguridad que registró fallas críticas de autorización. Los casos también en Postman/Newman, pruebas de interfaz con Playwright y una carga corta con k6.">Transfers and balance consistency, plus a first security review that logged critical authorization flaws. Same cases in Postman/Newman, Playwright UI tests and a short k6 load test.</p>
+  <ul class="chips"><li class="p" data-es="50 pruebas">50 tests</li><li class="f" data-es="21 xfail">21 xfail</li><li class="" data-es="OWASP API Top 10">OWASP API Top 10</li></ul>
+  <p data-es="Transferencias y consistencia de saldos, más una primera revisión de seguridad que registró fallas críticas de autorización. Los casos también en Postman/Newman, pruebas de interfaz con Playwright y Cypress, y una carga corta con k6.">Transfers and balance consistency, plus a first security review that logged critical authorization flaws. Same cases in Postman/Newman, UI tests with Playwright and Cypress, and a short k6 load test.</p>
   
-  <p class="stack">Python, pytest, Postman, Newman, Playwright, k6, Docker, GitHub Actions</p>
+  <p class="stack">Python, pytest, Postman, Newman, Playwright, Cypress, k6, Docker, GitHub Actions</p>
   <a class="repo" href="https://github.com/juanmendoza-qa/parabank-api-qa"><span data-es="Ver repositorio">View repository</span> <span aria-hidden="true">→</span></a>
 </article><article class="card reveal">
   <p class="kicker" data-es="Pruebas de IA">AI testing</p>
-  <h3>AI Assistant QA</h3>
-  <ul class="chips"><li class="" data-es="12 casos">12 cases</li><li class="" data-es="3 rondas">3 rounds</li><li class="f" data-es="2 fallas en la última">2 failing in the last</li></ul>
-  <p data-es="Inyección de prompts, fuga de datos, alucinación y acciones prohibidas en un asistente bancario ficticio, con criterios de aprobación y hallazgos documentados.">Prompt injection, data leakage, hallucination and forbidden actions on a fictional banking assistant, with pass criteria and documented findings.</p>
-  <p class="stack" data-es="Pruebas exploratorias manuales">Manual exploratory testing</p>
-  <a class="repo" href="https://github.com/juanmendoza-qa/parabank-api-qa/blob/main/pruebas-ia/reporte-bancodemo.md"><span data-es="Ver reporte">View report</span> <span aria-hidden="true">→</span></a>
+  <h3 data-es="Evals de IA">AI evals</h3>
+  <ul class="chips"><li class="" data-es="35 casos">35 cases</li><li class="f" data-es="65,9 % de aciertos">65.9% pass rate</li><li class="" data-es="Exigido: 95 %">Required: 95%</li></ul>
+  <p data-es="Inyección de prompts, fuga de datos y alucinación en un asistente bancario ficticio. Pasé de 12 casos manuales a una suite automatizada, desarrollada con apoyo de IA; encontré 15 aprobados falsos y corregí las reglas.">Prompt injection, data leakage and hallucination on a fictional banking assistant. I moved from 12 manual cases to an automated suite, developed with AI support, found 15 false passes and fixed the rules.</p>
+  <p class="stack" data-es="Evals automatizadas, revisión manual de calificadores">Automated evals, manual review of the graders</p>
+  <a class="repo" href="https://github.com/juanmendoza-qa/parabank-api-qa/tree/main/evals_ia"><span data-es="Ver carpeta">View folder</span> <span aria-hidden="true">→</span></a>
 </article><article class="card reveal">
   <p class="kicker" data-es="Infraestructura">Infrastructure</p>
   <h3>QA Infra</h3>
@@ -180,7 +180,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--pass),var(--accen
         <li>
           <span class="when" data-es="2026 a hoy">2026 to now</span>
           <div><strong data-es="Coordinador de Operaciones, Saep">Operations Coordinator, Saep</strong>
-          <span class="what" data-es="Automaticé la elaboración de proformas de cobro y el control del flujo de trabajo de mis cuentas.">Automated pro forma invoicing and workflow tracking for my client accounts.</span></div>
+          <span class="what" data-es="Automaticé la elaboración de proformas de cobro, el control del flujo de trabajo de mis cuentas y el reporte de asistencia con macros VBA.">Automated pro forma invoicing, workflow tracking for my client accounts and the attendance report with VBA macros.</span></div>
         </li>
         <li>
           <span class="when">2020 – 2025</span>
@@ -209,7 +209,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--pass),var(--accen
     <a class="btn" href="https://www.linkedin.com/in/juan-o-mendoza-gomez-44700415b/">LinkedIn</a>
     <a class="btn" href="https://github.com/juanmendoza-qa">GitHub</a>
   </div>
-  <p class="foot">Juan Mendoza, 2026</p>
+  <p class="foot">Juan Mendoza, 2027</p>
 </div></section>
 </main>
 <script>
